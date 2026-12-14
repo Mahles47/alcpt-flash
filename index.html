@@ -106,7 +106,9 @@ function nrmAr(s){ return String(s||'').toLowerCase()
 function stemEn(s){ return String(s||'').toLowerCase().replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim()
   .replace(/(ies|es|s|ed|ing|ly)$/,''); }
 function pairConflict(a,b){
-  if(stemEn(a.head)===stemEn(b.head)) return true;
+  var ha=stemEn(a.head), hb=stemEn(b.head);
+  if(ha===hb) return true;
+  if(ha.length>=5 && hb.length>=5 && ha.slice(0,5)===hb.slice(0,5)) return true;
   var ga=nrmAr(a.ar), gb=nrmAr(b.ar);
   if(ga && ga===gb) return true;
   if(ga.length>2 && gb.length>2 && (ga.indexOf(gb)>=0 || gb.indexOf(ga)>=0)) return true;
